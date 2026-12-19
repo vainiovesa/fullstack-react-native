@@ -7,6 +7,7 @@ const theme = {
     appbarPrimary: "#24292e",
     appbarTextPrimary: "#fff",
     separator: "#bbb",
+    warning: "#d73a4a",
   },
   fontSizes: {
     body: 14,
