@@ -1,5 +1,50 @@
-import { View } from "react-native";
+import { StyleSheet, View, Image } from "react-native";
 import Text from "./Text";
+import theme from "../theme";
+
+const styles = StyleSheet.create({
+  basicInfo: {
+    flexDirection: "row",
+  },
+  basicInfoTextContainer: {
+    paddingLeft: 10,
+    flex: 1,
+    gap: 5,
+    alignItems: "flex-start",
+  },
+  description: {
+    marginRight: 10,
+  },
+  language: {
+    backgroundColor: theme.colors.primary,
+    color: theme.colors.secondary,
+    textAlign: "center",
+    padding: "3",
+    paddingHorizontal: "10",
+    borderRadius: 5,
+  },
+  logo: {
+    width: 60,
+    height: 60,
+    borderRadius: 10,
+    margin: 10,
+  },
+  moreInfoContainer: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    marginVertical: 10,
+  },
+  infoItem: {
+    flexDirection: "column-reverse",
+    alignItems: "center",
+  },
+});
+
+const CountItem = ({ count, ...props }) => {
+  const value =
+    Number(count) < 1000 ? count : `${(Number(count) / 1000).toFixed(1)}k`;
+  return <Text {...props}>{value}</Text>;
+};
 
 const RepositoryItem = ({
   fullName,
@@ -9,18 +54,46 @@ const RepositoryItem = ({
   forksCount,
   reviewCount,
   ratingAverage,
+  ownerAvatarUrl,
 }) => {
   return (
     <View>
-      <Text color="textSecondary" fontWeight={"bold"}>
-        Full name: {fullName}
-      </Text>
-      <Text>Description: {description}</Text>
-      <Text>Language: {language}</Text>
-      <Text>Stars: {stargazersCount}</Text>
-      <Text>Forks: {forksCount}</Text>
-      <Text>Reviews: {reviewCount}</Text>
-      <Text>Rating: {ratingAverage}</Text>
+      <View style={styles.basicInfo}>
+        <Image style={styles.logo} source={{ uri: ownerAvatarUrl }} />
+        <View style={styles.basicInfoTextContainer}>
+          <Text fontWeight="bold" fontSize="subheading">
+            {fullName}
+          </Text>
+          <Text
+            style={styles.description}
+            color="textSecondary"
+            fontSize="subheading"
+          >
+            {description}
+          </Text>
+          <Text style={styles.language} fontSize="subheading">
+            {language}
+          </Text>
+        </View>
+      </View>
+      <View style={styles.moreInfoContainer}>
+        <View style={styles.infoItem}>
+          <Text>Stars</Text>
+          <CountItem fontWeight="bold" count={stargazersCount} />
+        </View>
+        <View style={styles.infoItem}>
+          <Text>Forks</Text>
+          <CountItem fontWeight="bold" count={forksCount} />
+        </View>
+        <View style={styles.infoItem}>
+          <Text>Reviews</Text>
+          <CountItem fontWeight="bold" count={reviewCount} />
+        </View>
+        <View style={styles.infoItem}>
+          <Text>Rating</Text>
+          <Text fontWeight="bold">{ratingAverage}</Text>
+        </View>
+      </View>
     </View>
   );
 };
