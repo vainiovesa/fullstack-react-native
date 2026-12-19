@@ -1,4 +1,5 @@
-import { View, Text } from "react-native";
+import { View } from "react-native";
+import Text from "./Text";
 
 const RepositoryItem = ({
   fullName,
@@ -11,7 +12,9 @@ const RepositoryItem = ({
 }) => {
   return (
     <View>
-      <Text>Full name: {fullName}</Text>
+      <Text color="textSecondary" fontWeight={"bold"}>
+        Full name: {fullName}
+      </Text>
       <Text>Description: {description}</Text>
       <Text>Language: {language}</Text>
       <Text>Stars: {stargazersCount}</Text>
