@@ -1,4 +1,4 @@
-import { View, StyleSheet } from "react-native";
+import { View, ScrollView, StyleSheet } from "react-native";
 import AppBarTab from "./AppBarTab";
 import Constants from "expo-constants";
 import theme from "../theme";
@@ -11,6 +11,8 @@ const styles = StyleSheet.create({
     height: 90,
     flexDirection: "row",
     alignItems: "center",
+  },
+  scroll: {
     gap: 10,
   },
 });
@@ -18,8 +20,10 @@ const styles = StyleSheet.create({
 const AppBar = () => {
   return (
     <View style={styles.container}>
-      <AppBarTab name="Repositories" linkTo="/" />
-      <AppBarTab name="Sign In" linkTo="/signin" />
+      <ScrollView contentContainerStyle={styles.scroll} horizontal>
+        <AppBarTab name="Repositories" linkTo="/" />
+        <AppBarTab name="Sign In" linkTo="/signin" />
+      </ScrollView>
     </View>
   );
 };
