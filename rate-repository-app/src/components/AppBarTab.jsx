@@ -1,6 +1,7 @@
-import { StyleSheet, Pressable } from "react-native";
+import { StyleSheet } from "react-native";
 import Text from "./Text";
 import theme from "../theme";
+import { Link } from "react-router-native";
 
 const styles = StyleSheet.create({
   tab: {
@@ -8,13 +9,13 @@ const styles = StyleSheet.create({
   },
 });
 
-const AppBarTab = ({ name }) => {
+const AppBarTab = ({ name, linkTo }) => {
   return (
-    <Pressable>
-      <Text style={styles.tab} fontSize="subheading">
+    <Link to={linkTo}>
+      <Text style={styles.tab} fontSize="subheading" fontWeight="bold">
         {name}
       </Text>
-    </Pressable>
+    </Link>
   );
 };
 

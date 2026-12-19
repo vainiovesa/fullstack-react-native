@@ -5,6 +5,8 @@ import theme from "../theme";
 const styles = StyleSheet.create({
   basicInfo: {
     flexDirection: "row",
+    marginTop: 10,
+    marginLeft: 5,
   },
   basicInfoTextContainer: {
     paddingLeft: 10,

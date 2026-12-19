@@ -11,13 +11,15 @@ const styles = StyleSheet.create({
     height: 90,
     flexDirection: "row",
     alignItems: "center",
+    gap: 10,
   },
 });
 
 const AppBar = () => {
   return (
     <View style={styles.container}>
-      <AppBarTab name="Repositories" />
+      <AppBarTab name="Repositories" linkTo="/" />
+      <AppBarTab name="Sign In" linkTo="/signin" />
     </View>
   );
 };
