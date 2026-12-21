@@ -1,4 +1,5 @@
 import Text from "./Text";
+import { useNavigate } from "react-router";
 import { StyleSheet, TextInput, Pressable, View } from "react-native";
 import { useFormik } from "formik";
 import theme from "../theme";
@@ -38,13 +39,14 @@ const initialValues = {
 
 const SignIn = () => {
   const [signIn] = useSignIn();
+  let navigate = useNavigate();
 
   const onSubmit = async (values) => {
     const { username, password } = values;
 
     try {
-      const { data } = await signIn({ username, password });
-      console.log(data);
+      await signIn({ username, password });
+      navigate("/");
     } catch (e) {
       console.log(e);
     }
