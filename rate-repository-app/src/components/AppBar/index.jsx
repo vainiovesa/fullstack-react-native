@@ -1,7 +1,10 @@
 import { View, ScrollView, StyleSheet } from "react-native";
+import { useQuery } from "@apollo/client/react";
+import { ME } from "../../graphql/queries";
 import AppBarTab from "./AppBarTab";
+import SignOutTab from "./SignOutTab";
 import Constants from "expo-constants";
-import theme from "../theme";
+import theme from "../../theme";
 
 const styles = StyleSheet.create({
   container: {
@@ -15,14 +18,20 @@ const styles = StyleSheet.create({
   scroll: {
     gap: 10,
   },
+  tab: {
+    color: theme.colors.appbarTextPrimary,
+  },
 });
 
 const AppBar = () => {
+  const { data, loading } = useQuery(ME);
+
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.scroll} horizontal>
         <AppBarTab name="Repositories" linkTo="/" />
-        <AppBarTab name="Sign In" linkTo="/signin" />
+        {!loading && !data.me && <AppBarTab name="Sign In" linkTo="/signin" />}
+        {!loading && data.me && <SignOutTab />}
       </ScrollView>
     </View>
   );

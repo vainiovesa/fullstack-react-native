@@ -14,3 +14,11 @@ export const GET_REPOSITORIES = gql`
 
   ${REPOINFO}
 `;
+
+export const ME = gql`
+  query Me {
+    me {
+      username
+    }
+  }
+`;
