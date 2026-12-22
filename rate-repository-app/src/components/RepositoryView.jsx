@@ -1,6 +1,4 @@
 import { StyleSheet, View, Image, Pressable } from "react-native";
-import { useParams } from "react-router-native";
-import useRepository from "../hooks/useRepository";
 import Text from "./Text";
 import theme from "../theme";
 import * as Linking from "expo-linking";
@@ -45,6 +43,7 @@ const styles = StyleSheet.create({
   },
   button: {
     marginTop: 20,
+    marginBottom: 20,
     backgroundColor: theme.colors.primary,
     width: "50%",
     alignSelf: "center",
@@ -64,14 +63,7 @@ const CountItem = ({ count, ...props }) => {
   return <Text {...props}>{value}</Text>;
 };
 
-const Repository = () => {
-  const { id } = useParams();
-  const { repository, loading } = useRepository(id);
-
-  if (loading) {
-    return <Text>Loading...</Text>;
-  }
-
+const RepositoryView = ({ repository }) => {
   const openUrl = async () => {
     await Linking.openURL(url);
   };
@@ -133,4 +125,4 @@ const Repository = () => {
   );
 };
 
-export default Repository;
+export default RepositoryView;
