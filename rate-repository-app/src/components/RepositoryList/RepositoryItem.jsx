@@ -1,4 +1,5 @@
-import { StyleSheet, View, Image } from "react-native";
+import { StyleSheet, View, Image, Pressable } from "react-native";
+import { useNavigate } from "react-router-native";
 import Text from "../Text";
 import theme from "../../theme";
 
@@ -49,6 +50,7 @@ const CountItem = ({ count, ...props }) => {
 };
 
 const RepositoryItem = ({
+  id,
   fullName,
   description,
   language,
@@ -58,8 +60,12 @@ const RepositoryItem = ({
   ratingAverage,
   ownerAvatarUrl,
 }) => {
+  const navigate = useNavigate();
   return (
-    <View testID="repositoryItem">
+    <Pressable
+      onPress={() => navigate(`/repository/${id}`)}
+      testID="repositoryItem"
+    >
       <View style={styles.basicInfo}>
         <Image style={styles.logo} source={{ uri: ownerAvatarUrl }} />
         <View style={styles.basicInfoTextContainer}>
@@ -96,7 +102,7 @@ const RepositoryItem = ({
           <Text fontWeight="bold">{ratingAverage}</Text>
         </View>
       </View>
-    </View>
+    </Pressable>
   );
 };
 
