@@ -1,6 +1,6 @@
 import { StyleSheet, View, Image } from "react-native";
-import Text from "./Text";
-import theme from "../theme";
+import Text from "../Text";
+import theme from "../../theme";
 
 const styles = StyleSheet.create({
   basicInfo: {
@@ -59,7 +59,7 @@ const RepositoryItem = ({
   ownerAvatarUrl,
 }) => {
   return (
-    <View>
+    <View testID="repositoryItem">
       <View style={styles.basicInfo}>
         <Image style={styles.logo} source={{ uri: ownerAvatarUrl }} />
         <View style={styles.basicInfoTextContainer}>
