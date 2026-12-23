@@ -58,10 +58,18 @@ const ReviewItem = ({ review }) => {
 
 const SingleRepository = () => {
   const { id } = useParams();
-  const { repository, loading } = useRepository(id);
+  const { repository, loading, error } = useRepository(id);
 
   if (loading) {
     return <Text>Loading...</Text>;
+  }
+
+  if (error) {
+    return <Text>Error loading repository</Text>;
+  }
+
+  if (!repository) {
+    return <Text>No repository found</Text>;
   }
 
   const { reviews } = repository;

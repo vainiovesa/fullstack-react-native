@@ -30,6 +30,9 @@ const AppBar = () => {
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.scroll} horizontal>
         <AppBarTab name="Repositories" linkTo="/" />
+        {!loading && data.me && (
+          <AppBarTab name="Create a review" linkTo="/review" />
+        )}
         {!loading && !data.me && <AppBarTab name="Sign In" linkTo="/signin" />}
         {!loading && data.me && <SignOutTab />}
       </ScrollView>
