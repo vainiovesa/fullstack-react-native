@@ -34,6 +34,7 @@ const AppBar = () => {
           <AppBarTab name="Create a review" linkTo="/review" />
         )}
         {!loading && !data.me && <AppBarTab name="Sign In" linkTo="/signin" />}
+        {!loading && !data.me && <AppBarTab name="Sign Up" linkTo="/signup" />}
         {!loading && data.me && <SignOutTab />}
       </ScrollView>
     </View>
